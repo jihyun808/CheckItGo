@@ -1,18 +1,17 @@
 /**
  * 화면 2 · 도서관 찾기 — 소장 도서관 + 열람실 잔여 좌석
  *
- * [화면 구성]
- * - 선택된 책이 있는 주변 도서관 목록 (거리순)
- * - 각 카드: 도서관명 / 거리 / 대출 상태 배지 / 열람실 잔여 좌석 / 마감 시간
- * - AI 추천 문장 (가장 적합한 도서관 한 줄 안내)
- * - 하단 버튼: 선택된 도서관으로 출발 → 화면 3(route) 이동
- *
  * [화면 1에서 받는 params]
  * - bookTitle, bookAuthor, bookIsbn
  *
  * [API 연결 포인트]
- * - 진입 시 POST /api/libraries { isbn, latitude, longitude } 호출
- * - 응답: { libraries[], aiComment } → 상태 교체
+ * POST /api/libraries { isbn, latitude, longitude }  (진입 시 1회)
+ * - 정보나루 소장 조회 + 공공데이터 15142580 열람실 좌석 + Claude API 안내 문장
+ * - 응답: { libraries[], aiComment }
+ * - 현재: MOCK_LIBRARIES, MOCK_AI_COMMENT 상수로 대체
+ *
+ * [loanStatus 값]
+ * - "available" | "loaned" | "loaned_return_soon"
  *
  * 상세 명세: /docs/screen2.md
  */

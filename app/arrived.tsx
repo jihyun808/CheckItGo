@@ -1,27 +1,26 @@
 /**
  * 화면 4 · 도착 + 독서 타이머
  *
- * [화면 구성]
- * - 도착 정보 카드: 도서관명 + 잔여 좌석
- * - 요약 배지: 잔여 좌석 / 마감 시간
- * - 뽀모도로 타이머: 25분 집중 → 5분 휴식 반복
- * - 안내 문구: AI 감상 안내 / 귀갓길 반납소 (bike 선택 시만)
- * - 독후 감상 입력 + 전송 버튼
- *
  * [화면 3에서 받는 params]
  * - libraryName, seats, closingTime, bookTitle, bookIsbn, transportMode
  *
  * [API 연결 포인트]
- * - GET /api/bike-return: transportMode === 'bike' 일 때 귀갓길 반납소 조회
- * - POST /api/review: 독후 감상 전송 → 다음 책 추천 수신 (로그인 필요)
+ * ① GET /api/bike-return?latitude=&longitude=
+ *    - 호출 조건: transportMode === 'bike' 일 때만
+ *    - 현재: MOCK_BIKE_RETURN 상수로 대체
+ *    - 교체: 도서관 위경도(libraryLat, libraryLng) 쿼리로 전달 필요
+ *      → 현재 화면 3→4 params에 libraryLat/Lng 없으므로 추가 협의 필요
+ *
+ * ② POST /api/review { bookIsbn, comment }
+ *    - 호출 조건: isLoggedIn === true + 감상 입력 후 전송 버튼 탭
+ *    - 비로그인 시 프론트에서 입력 폼 자체를 숨김 (서버 도달 없음)
+ *    - 현재: setReviewSent(true) mock 처리
+ *    - 응답 nextBooks[] 수신 후 화면 1 재진입 or 모달 → 프론트와 협의 필요
  *
  * [타이머 로직]
  * - 집중 1500초(25분) → 완료 시 휴식 300초(5분) 자동 전환 반복
  * - 화면 이탈 시 clearInterval (useEffect cleanup)
- *
- * [로그인 연동]
- * - 독후 감상 섹션: 로그인 시 입력 폼 표시 / 비로그인 시 안내 메시지 + 로그인 링크
- * - 비로그인도 타이머 등 핵심 기능은 모두 이용 가능
+ * - 초기화 버튼: isRunning === false && seconds !== FOCUS_SECONDS 일 때만 노출
  *
  * 상세 명세: /docs/screen4.md
  */

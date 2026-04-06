@@ -1,24 +1,24 @@
 /**
  * 화면 3 · 이동 경로 — 자전거 / 버스
  *
- * [화면 구성]
- * - 지도: 현재 위치 + 도서관 + 주변 공영자전거 대여소 + 실시간 버스 마커 표시
- * - 자전거 카드: 가장 가까운 공영자전거 대여소 + 잔여 대수
- * - 버스 카드: 반경 내 운행 중인 버스 번호 목록
- * - 비교 요약: 자전거 거리 기반 예상 시간 / 운행 중 버스 수 / 열람실 잔여석
- * - 교통수단 카드 탭으로 이동 수단 선택 (selectedMode state)
- * - 버튼 1개: "도서관 출발!" — 선택한 수단을 기록하고 화면 4로 이동 (네비게이션 아님)
- *
  * [화면 2에서 받는 params]
- * - libraryId, libraryName, libraryLat, libraryLng, seats, closingTime, bookTitle
+ * - libraryId, libraryName, libraryLat, libraryLng, seats, closingTime, bookTitle, bookIsbn
  *
  * [API 연결 포인트]
- * - 공영자전거: 공공데이터포털 15126639 → 반경 내 대여소 위치 + 대여소별 잔여 자전거 수 → 지도 마커
- *   (스테이션 기반: 대여소에서만 대여/반납 가능. 개별 자전거 위치 추적 아님)
- * - 실시간 버스: 공공데이터포털 15098533 → 반경 내 운행 버스 위치 → 지도 마커 (10초 갱신)
- * - 열람실 좌석: 공공데이터포털 15142580 → 도착 시 잔여 좌석 재확인
+ * ① GET /api/bikes?latitude=&longitude=  (진입 시 1회)
+ *    - 공공데이터 15126639 가공
+ *    - 스테이션 기반: 지도 마커 = 대여소, 마커 숫자 = 잔여 자전거 수
+ *    - 현재: MOCK_BIKE_STATIONS 상수로 대체
  *
- * [지도 라이브러리]
+ * ② GET /api/buses?latitude=&longitude=  (진입 시 + 10초 폴링)
+ *    - 공공데이터 15098533 가공
+ *    - 현재: MOCK_NEARBY_BUSES 상수로 대체
+ *
+ * ③ GET /api/seats?libraryId=  (진입 시 1회, seats 값 재확인)
+ *    - 공공데이터 15142580
+ *    - 현재: params.seats 값 그대로 사용
+ *
+ * [지도]
  * - TODO: react-native-maps 설치 후 MapView로 교체
  *   현재는 마커 정보를 카드로만 표시하는 placeholder
  *

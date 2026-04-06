@@ -1,24 +1,18 @@
 /**
  * 화면 1 · 홈 — 기분 입력 + AI 책 추천
  *
- * [화면 구성]
- * - 헤더: 앱 이름(책잇고) + 우측 로그인/로그아웃 버튼
- * - 섹션 1 (moodCard): 감정 칩 선택 + 자유 텍스트 입력
- * - 섹션 2 (resultCard): AI 추천 이유 + 도서 카드 3개
- * - 하단 고정 버튼: 선택된 책 정보를 가지고 화면 2(library)로 이동
- *
  * [API 연결 포인트]
- * - handleSubmitText(): POST /api/recommend 호출 위치
- *   요청: { emotion: selectedEmotion, freeText }
- *   응답: { reason, books[] } → reason, books 상태 업데이트
- *
- * [화면 2로 전달하는 데이터]
- * - bookTitle, bookAuthor, bookIsbn (router.params)
+ * POST /api/recommend { emotion, freeText }  (handleSubmitText 호출 시)
+ * - emotion: 'tired' | 'excited' | 'bored' | 'growth' | 'sad' | 'thrilling'
+ * - 응답: { reason, books[] } → reason/books 상태 업데이트
+ * - 현재: MOCK_BOOKS, DEFAULT_REASON 상수로 대체
  *
  * [로그인]
- * - 비로그인 시 헤더 우측 "로그인" → /login 이동
- * - 로그인 시 헤더 우측 "로그아웃" → useAuth().logout() 호출
+ * - 헤더 우측: 비로그인 → "로그인" (/login), 로그인 → "로그아웃" (logout())
  * - 비로그인/로그인 모두 핵심 기능 이용 가능
+ *
+ * [화면 2로 전달하는 params]
+ * - bookTitle, bookAuthor, bookIsbn
  *
  * 상세 명세: /docs/screen1.md
  */
