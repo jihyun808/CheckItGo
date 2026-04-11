@@ -1,0 +1,44 @@
+{
+  "tired": [
+    { "id": "t1", "title": "아몬드", "author": "손원평", "genre": "소설", "tag": "감정 치유", "coverColor": "#9B8EC4", "isbn": "9791190885379", "keywords": ["회사", "지침", "위로", "힘듦", "번아웃"] },
+    { "id": "t2", "title": "불편한 편의점", "author": "김호연", "genre": "소설", "tag": "따뜻한 위로", "coverColor": "#F4A261", "isbn": "9791191056556", "keywords": ["일상", "휴식", "사람", "위로"] },
+    { "id": "t3", "title": "달러구트 꿈 백화점", "author": "이미예", "genre": "판타지", "tag": "꿈같은 휴식", "coverColor": "#7EC8E3", "isbn": "9791165341909", "keywords": ["꿈", "잠", "휴식", "판타지"] },
+    { "id": "t4", "title": "나는 나로 살기로 했다", "author": "김수현", "genre": "에세이", "tag": "자기 위로", "coverColor": "#E8B4BC", "isbn": "9791186277201", "keywords": ["자존감", "위로", "에세이"] },
+    { "id": "t5", "title": "곰돌이 푸, 행복한 일은 매일 있어", "author": "A.A. 밀른", "genre": "에세이", "tag": "소소한 행복", "coverColor": "#FFD97D", "isbn": "9788934986652", "keywords": ["행복", "힐링", "동화"] }
+  ],
+  "excited": [
+    { "id": "e1", "title": "나미야 잡화점의 기적", "author": "히가시노 게이고", "genre": "소설", "tag": "두근두근", "coverColor": "#F8B4D9", "isbn": "9788956605883", "keywords": ["기적", "설렘", "운명"] },
+    { "id": "e2", "title": "어린 왕자", "author": "생텍쥐페리", "genre": "고전", "tag": "순수한 마음", "coverColor": "#FFE066", "isbn": "9788932917245", "keywords": ["사랑", "여행", "별"] },
+    { "id": "e3", "title": "오만과 편견", "author": "제인 오스틴", "genre": "고전 로맨스", "tag": "로맨스", "coverColor": "#D8A7CA", "isbn": "9788937462788", "keywords": ["로맨스", "사랑", "설렘"] },
+    { "id": "e4", "title": "두근두근 내 인생", "author": "김애란", "genre": "소설", "tag": "감동", "coverColor": "#FFC0CB", "isbn": "9788936434144", "keywords": ["청춘", "사랑", "가족"] },
+    { "id": "e5", "title": "스즈메의 문단속", "author": "신카이 마코토", "genre": "판타지", "tag": "여행 로맨스", "coverColor": "#A8E6CF", "isbn": "9791171171057", "keywords": ["여행", "모험", "로맨스"] }
+  ],
+  "bored": [
+    { "id": "b1", "title": "셜록 홈즈 전집", "author": "아서 코난 도일", "genre": "추리", "tag": "흥미진진", "coverColor": "#5C7AEA", "isbn": "9788932917337", "keywords": ["추리", "사건", "탐정"] },
+    { "id": "b2", "title": "해리포터와 마법사의 돌", "author": "J.K. 롤링", "genre": "판타지", "tag": "마법 모험", "coverColor": "#B8860B", "isbn": "9788983927767", "keywords": ["마법", "모험", "판타지"] },
+    { "id": "b3", "title": "나미야 잡화점의 기적", "author": "히가시노 게이고", "genre": "소설", "tag": "흥미로운 이야기", "coverColor": "#F8B4D9", "isbn": "9788956605883", "keywords": ["미스터리", "편지"] },
+    { "id": "b4", "title": "트렌드 코리아 2026", "author": "김난도", "genre": "트렌드", "tag": "새로운 정보", "coverColor": "#FF6B6B", "isbn": "9788959898152", "keywords": ["트렌드", "정보", "사회"] },
+    { "id": "b5", "title": "코스모스", "author": "칼 세이건", "genre": "과학", "tag": "우주 탐험", "coverColor": "#1E2A78", "isbn": "9788983711892", "keywords": ["우주", "과학", "지식"] }
+  ],
+  "growth": [
+    { "id": "g1", "title": "역행자", "author": "자청", "genre": "자기계발", "tag": "성장 로드맵", "coverColor": "#2E86AB", "isbn": "9791168341005", "keywords": ["성장", "성공", "자기계발"] },
+    { "id": "g2", "title": "원씽 (The One Thing)", "author": "게리 켈러", "genre": "자기계발", "tag": "집중력", "coverColor": "#F18F01", "isbn": "9788901168661", "keywords": ["집중", "목표", "성공"] },
+    { "id": "g3", "title": "아주 작은 습관의 힘", "author": "제임스 클리어", "genre": "자기계발", "tag": "습관 형성", "coverColor": "#06A77D", "isbn": "9791164840823", "keywords": ["습관", "변화", "성장"] },
+    { "id": "g4", "title": "데일 카네기 인간관계론", "author": "데일 카네기", "genre": "자기계발", "tag": "관계 성장", "coverColor": "#9C5BAA", "isbn": "9788960513105", "keywords": ["인간관계", "소통", "성장"] },
+    { "id": "g5", "title": "미움받을 용기", "author": "기시미 이치로", "genre": "철학", "tag": "자기 이해", "coverColor": "#3A86FF", "isbn": "9788996991342", "keywords": ["용기", "철학", "자유"] }
+  ],
+  "sad": [
+    { "id": "s1", "title": "죽고 싶지만 떡볶이는 먹고 싶어", "author": "백세희", "genre": "에세이", "tag": "공감 위로", "coverColor": "#FF8FA3", "isbn": "9791186560219", "keywords": ["우울", "공감", "치료"] },
+    { "id": "s2", "title": "82년생 김지영", "author": "조남주", "genre": "소설", "tag": "공감 가득", "coverColor": "#D4A84B", "isbn": "9788936434120", "keywords": ["공감", "여성", "사회"] },
+    { "id": "s3", "title": "채식주의자", "author": "한강", "genre": "소설", "tag": "깊은 여운", "coverColor": "#7CBFB8", "isbn": "9788936433598", "keywords": ["여운", "한강", "문학"] },
+    { "id": "s4", "title": "쇼코의 미소", "author": "최은영", "genre": "소설", "tag": "잔잔한 위로", "coverColor": "#B5C7A3", "isbn": "9788932028699", "keywords": ["잔잔", "위로", "관계"] },
+    { "id": "s5", "title": "여행의 이유", "author": "김영하", "genre": "에세이", "tag": "사색", "coverColor": "#6C757D", "isbn": "9788954655729", "keywords": ["여행", "사색", "위로"] }
+  ],
+  "thrilling": [
+    { "id": "th1", "title": "용의자 X의 헌신", "author": "히가시노 게이고", "genre": "추리", "tag": "충격 반전", "coverColor": "#212529", "isbn": "9788956053851", "keywords": ["추리", "반전", "스릴"] },
+    { "id": "th2", "title": "나는 나로 살기로 했다", "author": "정유정", "genre": "스릴러", "tag": "긴장감", "coverColor": "#8B0000", "isbn": "9788954645812", "keywords": ["스릴러", "긴장", "심리"] },
+    { "id": "th3", "title": "종의 기원", "author": "정유정", "genre": "스릴러", "tag": "심리 스릴러", "coverColor": "#4A0E0E", "isbn": "9788956056159", "keywords": ["스릴러", "심리", "범죄"] },
+    { "id": "th4", "title": "파과", "author": "구병모", "genre": "스릴러", "tag": "강렬한 액션", "coverColor": "#3D0814", "isbn": "9788954683685", "keywords": ["액션", "스릴", "여성"] },
+    { "id": "th5", "title": "셜록 홈즈: 주홍색 연구", "author": "아서 코난 도일", "genre": "추리", "tag": "고전 추리", "coverColor": "#8B4513", "isbn": "9788932917221", "keywords": ["추리", "탐정", "고전"] }
+  ]
+}

@@ -1,0 +1,54 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# expo
+.expo/
+expo-env.d.ts
+dist/
+web-build/
+
+# native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env*.local
+backend/.env
+
+# typescript
+*.tsbuildinfo
+
+# database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backend/data.db*
+
+# build
+backend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
