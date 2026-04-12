@@ -14,7 +14,10 @@ import { errorHandler } from "./middleware/error";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL ? [process.env.FRONTEND_URL, 'http://localhost:8081'] : true,
+  credentials: true,
+}));
 app.use(express.json());
 
 // Routes

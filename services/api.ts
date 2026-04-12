@@ -6,11 +6,11 @@
 
 import { Platform } from 'react-native';
 
-// Android 에뮬레이터는 localhost 대신 10.0.2.2 사용
+// 배포 환경: EXPO_PUBLIC_API_URL 환경변수 사용 (Vercel/EAS 빌드 시 설정)
+// 로컬 개발: Android 에뮬레이터는 10.0.2.2, 그 외 localhost
 const BASE =
-  Platform.OS === 'android'
-    ? 'http://10.0.2.2:3000'
-    : 'http://localhost:3000';
+  process.env.EXPO_PUBLIC_API_URL ||
+  (Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000');
 
 let _token: string | null = null;
 
