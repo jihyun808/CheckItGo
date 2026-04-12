@@ -21,21 +21,15 @@ import { WebMap, MapMarker } from "@/components/web-map";
 import { AppColors } from "@/constants/theme";
 import { fetchLibraries, Library } from "@/services/api";
 
-type LoanStatus = "available" | "loaned" | "loaned_return_soon";
+type LoanStatus = "available" | "loaned";
 
 function formatDistance(m: number): string {
   return m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${m}m`;
 }
 
-function loanBadge(status: LoanStatus, returnDate: string | null) {
+function loanBadge(status: LoanStatus) {
   if (status === "available") {
     return { color: AppColors.badgeGreen, label: "대출 가능" };
-  }
-  if (status === "loaned_return_soon") {
-    return {
-      color: AppColors.badgeOrange,
-      label: `대출 중 (반납 예정 ${returnDate ?? ""})`,
-    };
   }
   return { color: AppColors.badgeOrange, label: "대출 중" };
 }
@@ -51,6 +45,7 @@ export default function LibraryScreen() {
   const [aiComment, setAiComment] = useState("");
   const [selectedLibrary, setSelectedLibrary] = useState<Library | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDemoFallback, setIsDemoFallback] = useState(false);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsStatus, setGpsStatus] = useState<"waiting" | "active" | "denied">("waiting");
   const loadedRef = React.useRef(false);
@@ -66,7 +61,16 @@ export default function LibraryScreen() {
         setAiComment(res.aiComment);
         if (res.libraries.length > 0) setSelectedLibrary(res.libraries[0]);
       } catch {
-        setAiComment("도서관 정보를 불러오지 못했어요");
+        // 백엔드 연결 불가(앱 환경) → 데모 더미 데이터로 대체
+        const demoLibs: Library[] = [
+          { id: "lib-001", name: "수원중앙도서관", distance: 550, loanStatus: "available", returnDate: null, readingRoomSeats: 34, closingTime: "21:00", latitude: lat + 0.004, longitude: lng + 0.003 },
+          { id: "lib-002", name: "영통도서관", distance: 1200, loanStatus: "loaned", returnDate: null, readingRoomSeats: 18, closingTime: "22:00", latitude: lat - 0.005, longitude: lng + 0.008 },
+          { id: "lib-003", name: "망포도서관", distance: 2300, loanStatus: "available", returnDate: null, readingRoomSeats: 42, closingTime: "20:00", latitude: lat + 0.012, longitude: lng - 0.006 },
+        ];
+        setLibraries(demoLibs);
+        setSelectedLibrary(demoLibs[0]);
+        setAiComment("수원중앙도서관 — 가장 가깝고 잔여석도 넉넉해요");
+        setIsDemoFallback(true);
       } finally {
         setLoading(false);
       }
@@ -122,6 +126,14 @@ export default function LibraryScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        {isDemoFallback && (
+          <View style={styles.demoBanner}>
+            <Text style={styles.demoBannerText}>
+              * 데모 버전 — 앱 환경에서는 백엔드 서버 연결이 필요합니다. 지금은 샘플 도서관 데이터가 표시됩니다.
+            </Text>
+          </View>
+        )}
+
         <Text style={styles.bookSummary}>
           <Text style={styles.bookName}>{bookTitle}</Text>
           {` — 근처 ${libraries.length}개 도서관에 있어요`}
@@ -174,7 +186,7 @@ export default function LibraryScreen() {
         )}
 
         {libraries.map((lib) => {
-          const badge = loanBadge(lib.loanStatus, lib.returnDate);
+          const badge = loanBadge(lib.loanStatus as LoanStatus);
           const isSelected = selectedLibrary?.id === lib.id;
 
           return (
@@ -201,11 +213,18 @@ export default function LibraryScreen() {
                 </Text>
               </View>
 
-              <Text style={styles.seatsText}>
-                {"열람실 잔여 "}
-                <Text style={styles.seatsNumber}>{lib.readingRoomSeats}석</Text>
-                {lib.closingTime ? ` · 오늘 ${lib.closingTime}까지` : ""}
-              </Text>
+              <View style={styles.seatsRow}>
+                <Text style={styles.seatsText}>
+                  {"열람실 잔여 "}
+                  <Text style={styles.seatsNumber}>{lib.readingRoomSeats}석</Text>
+                  {lib.closingTime ? ` · 오늘 ${lib.closingTime}까지` : ""}
+                </Text>
+                {lib.readingRoomSeats < 5 && (
+                  <View style={styles.seatWarnBadge}>
+                    <Text style={styles.seatWarnText}>5석 미만 주의</Text>
+                  </View>
+                )}
+              </View>
             </TouchableOpacity>
           );
         })}
@@ -270,6 +289,16 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 14,
     color: AppColors.textSub,
+  },
+  demoBanner: {
+    backgroundColor: "#FFF8E1",
+    borderRadius: 10,
+    padding: 10,
+    marginBottom: 4,
+  },
+  demoBannerText: {
+    fontSize: 12,
+    color: "#795548",
   },
   bookSummary: {
     fontSize: 15,
@@ -343,6 +372,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "500",
   },
+  seatsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
   seatsText: {
     fontSize: 13,
     color: AppColors.textSub,
@@ -350,6 +384,17 @@ const styles = StyleSheet.create({
   seatsNumber: {
     fontWeight: "700",
     color: AppColors.text,
+  },
+  seatWarnBadge: {
+    backgroundColor: "#FFF3E0",
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  seatWarnText: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#E65100",
   },
   aiCommentBox: {
     flexDirection: "row",

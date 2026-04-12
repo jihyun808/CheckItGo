@@ -51,6 +51,7 @@ export default function RouteScreen() {
   const [selectedMode, setSelectedMode] = useState<TransportMode>('bike');
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsStatus, setGpsStatus] = useState<'waiting' | 'active' | 'denied'>('waiting');
+  const [gpsErrorMsg, setGpsErrorMsg] = useState('');
   const busInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const transportInitRef = useRef(false);
 
@@ -66,9 +67,11 @@ export default function RouteScreen() {
         .then((res) => setBikeStations(res.bikeStations))
         .catch(() => {});
 
-      // 좌석 재확인 (1회)
+      // 좌석 재확인 (1회) — API 실패나 0 반환 시 library 화면에서 넘어온 값 유지
       if (libraryId) {
-        fetchSeats(libraryId).then((res) => setSeats(String(res.seats))).catch(() => {});
+        fetchSeats(libraryId)
+          .then((res) => { if (res.seats > 0) setSeats(String(res.seats)); })
+          .catch(() => {});
       }
 
       // 버스 위치 (10초 폴링)
@@ -94,11 +97,17 @@ export default function RouteScreen() {
           startTransport(latitude, longitude);
         },
         (err) => {
-          console.warn('GPS error:', err.message);
+          console.warn('GPS error:', err.code, err.message);
           setGpsStatus('denied');
+          // code 1: 권한 거부, code 2: 위치 불가, code 3: 타임아웃
+          setGpsErrorMsg(
+            err.code === 1
+              ? '위치 권한이 거부됐어요. 브라우저 설정에서 허용해주세요.'
+              : '위치를 가져오지 못했어요. 기본 위치로 표시합니다.'
+          );
           startTransport(37.5665, 126.978);
         },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     } else {
       setGpsStatus('denied');
@@ -200,7 +209,7 @@ export default function RouteScreen() {
         {gpsStatus === 'denied' && (
           <View style={[styles.gpsBar, { backgroundColor: '#FFF3E0' }]}>
             <Text style={[styles.gpsText, { color: '#E65100' }]}>
-              위치 권한이 거부됨. 브라우저 설정에서 허용해주세요.
+              {gpsErrorMsg || '위치를 가져오지 못했어요. 기본 위치로 표시합니다.'}
             </Text>
           </View>
         )}

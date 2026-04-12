@@ -96,7 +96,7 @@ export type Library = {
   id: string;
   name: string;
   distance: number;
-  loanStatus: 'available' | 'loaned' | 'loaned_return_soon';
+  loanStatus: 'available' | 'loaned';
   returnDate: string | null;
   readingRoomSeats: number;
   closingTime: string | null;

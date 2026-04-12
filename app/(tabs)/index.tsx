@@ -23,8 +23,10 @@ import { recommend, Book } from '@/services/api';
 import { AppColors } from '@/constants/theme';
 import { AppHeader } from '@/components/app-header';
 
+const LOGO = require('@/assets/images/logo.png');
+
 const EMOTIONS = [
-  { id: 'tired', label: '지처있어' },
+  { id: 'tired', label: '지쳐있어' },
   { id: 'excited', label: '설레는' },
   { id: 'bored', label: '심심해' },
   { id: 'growth', label: '성장하고파' },
@@ -32,47 +34,77 @@ const EMOTIONS = [
   { id: 'thrilling', label: '짜릿한거' },
 ];
 
-const DEFAULT_REASON = '감정을 선택하고 메시지를 보내면 AI가 책을 추천해드려요.';
+const EMOTION_REASONS: Record<string, string> = {
+  tired: '오늘 지친 마음을 다독여줄 따뜻한 책들을 골라봤어요.',
+  excited: '설레는 기분에 어울리는 두근두근한 이야기들이에요.',
+  bored: '지루함을 단숨에 날려줄 흥미진진한 책들을 추천해요.',
+  growth: '한 걸음 더 성장하고 싶은 당신을 위한 책이에요.',
+  sad: '우울한 마음에 가만히 곁을 내어줄 책들이에요.',
+  thrilling: '짜릿한 긴장감을 원하는 당신을 위한 책이에요.',
+};
 
-const DEFAULT_BOOKS: Book[] = [
-  {
-    id: '1',
-    title: '아몬드',
-    author: '손원평',
-    genre: '소설',
-    tag: '감정 치유',
-    coverColor: '#9B8EC4',
-    isbn: '9791190885379',
-  },
-  {
-    id: '2',
-    title: '채식주의자',
-    author: '한강',
-    genre: '소설',
-    tag: '깊은 여운',
-    coverColor: '#7CBFB8',
-    isbn: '9788936433598',
-  },
-  {
-    id: '3',
-    title: '82년생 김지영',
-    author: '조남주',
-    genre: '소설',
-    tag: '공감 가득',
-    coverColor: '#D4A84B',
-    isbn: '9788936434120',
-  },
-];
+const EMOTION_BOOKS: Record<string, Book[]> = {
+  tired: [
+    { id: 't1', title: '아몬드', author: '손원평', genre: '소설', tag: '감정 치유', coverColor: '#9B8EC4', isbn: '9791190885379' },
+    { id: 't2', title: '불편한 편의점', author: '김호연', genre: '소설', tag: '따뜻한 위로', coverColor: '#F4A261', isbn: '9791191056556' },
+    { id: 't3', title: '달러구트 꿈 백화점', author: '이미예', genre: '판타지', tag: '꿈같은 휴식', coverColor: '#7EC8E3', isbn: '9791165341909' },
+    { id: 't4', title: '나는 나로 살기로 했다', author: '김수현', genre: '에세이', tag: '자기 위로', coverColor: '#E8B4BC', isbn: '9791186277201' },
+    { id: 't5', title: '곰돌이 푸, 행복한 일은 매일 있어', author: 'A.A. 밀른', genre: '에세이', tag: '소소한 행복', coverColor: '#FFD97D', isbn: '9788934986652' },
+  ],
+  excited: [
+    { id: 'e1', title: '나미야 잡화점의 기적', author: '히가시노 게이고', genre: '소설', tag: '두근두근', coverColor: '#F8B4D9', isbn: '9788956605883' },
+    { id: 'e2', title: '어린 왕자', author: '생텍쥐페리', genre: '고전', tag: '순수한 마음', coverColor: '#FFE066', isbn: '9788932917245' },
+    { id: 'e3', title: '오만과 편견', author: '제인 오스틴', genre: '고전 로맨스', tag: '로맨스', coverColor: '#D8A7CA', isbn: '9788937462788' },
+    { id: 'e4', title: '두근두근 내 인생', author: '김애란', genre: '소설', tag: '감동', coverColor: '#FFC0CB', isbn: '9788936434144' },
+    { id: 'e5', title: '스즈메의 문단속', author: '신카이 마코토', genre: '판타지', tag: '여행 로맨스', coverColor: '#A8E6CF', isbn: '9791171171057' },
+  ],
+  bored: [
+    { id: 'b1', title: '셜록 홈즈 전집', author: '아서 코난 도일', genre: '추리', tag: '흥미진진', coverColor: '#5C7AEA', isbn: '9788932917337' },
+    { id: 'b2', title: '해리포터와 마법사의 돌', author: 'J.K. 롤링', genre: '판타지', tag: '마법 모험', coverColor: '#B8860B', isbn: '9788983927767' },
+    { id: 'b3', title: '나미야 잡화점의 기적', author: '히가시노 게이고', genre: '소설', tag: '흥미로운 이야기', coverColor: '#F8B4D9', isbn: '9788956605883' },
+    { id: 'b4', title: '트렌드 코리아 2026', author: '김난도', genre: '트렌드', tag: '새로운 정보', coverColor: '#FF6B6B', isbn: '9788959898152' },
+    { id: 'b5', title: '코스모스', author: '칼 세이건', genre: '과학', tag: '우주 탐험', coverColor: '#1E2A78', isbn: '9788983711892' },
+  ],
+  growth: [
+    { id: 'g1', title: '역행자', author: '자청', genre: '자기계발', tag: '성장 로드맵', coverColor: '#2E86AB', isbn: '9791168341005' },
+    { id: 'g2', title: '원씽 (The One Thing)', author: '게리 켈러', genre: '자기계발', tag: '집중력', coverColor: '#F18F01', isbn: '9788901168661' },
+    { id: 'g3', title: '아주 작은 습관의 힘', author: '제임스 클리어', genre: '자기계발', tag: '습관 형성', coverColor: '#06A77D', isbn: '9791164840823' },
+    { id: 'g4', title: '데일 카네기 인간관계론', author: '데일 카네기', genre: '자기계발', tag: '관계 성장', coverColor: '#9C5BAA', isbn: '9788960513105' },
+    { id: 'g5', title: '미움받을 용기', author: '기시미 이치로', genre: '철학', tag: '자기 이해', coverColor: '#3A86FF', isbn: '9788996991342' },
+  ],
+  sad: [
+    { id: 's1', title: '죽고 싶지만 떡볶이는 먹고 싶어', author: '백세희', genre: '에세이', tag: '공감 위로', coverColor: '#FF8FA3', isbn: '9791186560219' },
+    { id: 's2', title: '82년생 김지영', author: '조남주', genre: '소설', tag: '공감 가득', coverColor: '#D4A84B', isbn: '9788936434120' },
+    { id: 's3', title: '채식주의자', author: '한강', genre: '소설', tag: '깊은 여운', coverColor: '#7CBFB8', isbn: '9788936433598' },
+    { id: 's4', title: '쇼코의 미소', author: '최은영', genre: '소설', tag: '잔잔한 위로', coverColor: '#B5C7A3', isbn: '9788932028699' },
+    { id: 's5', title: '여행의 이유', author: '김영하', genre: '에세이', tag: '사색', coverColor: '#6C757D', isbn: '9788954655729' },
+  ],
+  thrilling: [
+    { id: 'th1', title: '용의자 X의 헌신', author: '히가시노 게이고', genre: '추리', tag: '충격 반전', coverColor: '#212529', isbn: '9788956053851' },
+    { id: 'th2', title: '28', author: '정유정', genre: '스릴러', tag: '긴장감', coverColor: '#8B0000', isbn: '9788954645812' },
+    { id: 'th3', title: '종의 기원', author: '정유정', genre: '스릴러', tag: '심리 스릴러', coverColor: '#4A0E0E', isbn: '9788956056159' },
+    { id: 'th4', title: '파과', author: '구병모', genre: '스릴러', tag: '강렬한 액션', coverColor: '#3D0814', isbn: '9788954683685' },
+    { id: 'th5', title: '셜록 홈즈: 주홍색 연구', author: '아서 코난 도일', genre: '추리', tag: '고전 추리', coverColor: '#8B4513', isbn: '9788932917221' },
+  ],
+};
 
 export default function HomeScreen() {
   const { isLoggedIn, logout } = useAuth();
 
   const [selectedEmotion, setSelectedEmotion] = useState<string>('tired');
   const [freeText, setFreeText] = useState('');
-  const [reason, setReason] = useState(DEFAULT_REASON);
-  const [books, setBooks] = useState<Book[]>(DEFAULT_BOOKS);
-  const [selectedBook, setSelectedBook] = useState<Book>(DEFAULT_BOOKS[0]);
+  const [reason, setReason] = useState(EMOTION_REASONS['tired']);
+  const [books, setBooks] = useState<Book[]>(EMOTION_BOOKS['tired']);
+  const [selectedBook, setSelectedBook] = useState<Book>(EMOTION_BOOKS['tired'][0]);
   const [loading, setLoading] = useState(false);
+
+  // 감정 칩 선택 시 로컬 데이터로 즉시 반영 (API 호출 없음)
+  const handleEmotionSelect = (emotionId: string) => {
+    setSelectedEmotion(emotionId);
+    setReason(EMOTION_REASONS[emotionId]);
+    setBooks(EMOTION_BOOKS[emotionId]);
+    setSelectedBook(EMOTION_BOOKS[emotionId][0]);
+  };
 
   const handleSubmitText = async () => {
     if (!freeText.trim()) return;
@@ -92,7 +124,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <AppHeader
-        title="책잇고"
+        logoSource={LOGO}
         rightLabel={isLoggedIn ? '로그아웃' : '로그인'}
         onRightPress={isLoggedIn ? logout : () => router.push('/login')}
       />
@@ -111,7 +143,7 @@ export default function HomeScreen() {
               <TouchableOpacity
                 key={e.id}
                 style={[styles.chip, selectedEmotion === e.id && styles.chipSelected]}
-                onPress={() => setSelectedEmotion(e.id)}
+                onPress={() => handleEmotionSelect(e.id)}
                 activeOpacity={0.7}
               >
                 <Text style={[styles.chipText, selectedEmotion === e.id && styles.chipTextSelected]}>
@@ -120,6 +152,8 @@ export default function HomeScreen() {
               </TouchableOpacity>
             ))}
           </View>
+
+          <Text style={styles.demoNotice}>* 데모 버전에서는 텍스트 입력 추천이 작동하지 않을 수 있어요</Text>
 
           <View style={styles.inputRow}>
             <TextInput
@@ -258,6 +292,11 @@ const styles = StyleSheet.create({
   chipTextSelected: {
     color: AppColors.accent,
     fontWeight: '600',
+  },
+  demoNotice: {
+    fontSize: 11,
+    color: AppColors.textMuted,
+    marginBottom: 4,
   },
   inputRow: {
     flexDirection: 'row',

@@ -116,14 +116,20 @@ router.get("/seats", async (req: Request, res: Response) => {
     return;
   }
 
+  // mock 도서관과 일치하는 좌석 수 (API 실패 시 일관된 값 반환)
+  const mockSeats: Record<string, number> = {
+    "lib-001": 34,
+    "lib-002": 18,
+    "lib-003": 42,
+  };
+
   try {
-    // Extract libCode from libraryId (format: "lib-12345")
     const libCode = libraryId.replace("lib-", "");
     const seats = await fetchReadingRoomSeats(libCode);
-    res.json({ seats });
+    res.json({ seats: seats > 0 ? seats : (mockSeats[libraryId] ?? 30) });
   } catch (err) {
     console.error("[seats] error:", err);
-    res.json({ seats: 31 });
+    res.json({ seats: mockSeats[libraryId] ?? 30 });
   }
 });
 

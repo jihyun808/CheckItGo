@@ -41,7 +41,11 @@ router.get("/bike-return", async (req: AuthRequest, res: Response) => {
     if (returnStations.length > 0) {
       res.json(returnStations[0]);
     } else {
-      res.json({ stationName: "주변 반납소 없음", distance: 0, availableSlots: 0 });
+      res.json({
+        stationName: "주변 반납소 없음",
+        distance: 0,
+        availableSlots: 0,
+      });
     }
   } catch (err) {
     console.error("[bike-return] error:", err);
@@ -73,7 +77,7 @@ router.post("/review", requireAuth, async (req: AuthRequest, res: Response) => {
 
   try {
     const systemPrompt = `당신은 독서 이력 기반 추천 AI입니다.
-사용자의 독후 감상을 보고 다음에 읽을 책 3권을 추천하세요.
+사용자의 독후 감상을 보고 다음에 읽을 책 5권을 추천하세요.
 
 반드시 아래 JSON 형식으로만 응답하세요 (다른 텍스트 없이):
 {
@@ -90,7 +94,7 @@ router.post("/review", requireAuth, async (req: AuthRequest, res: Response) => {
   ]
 }
 
-- 3권 정확히
+- 5권 정확히
 - isbn은 실제 한국 도서 ISBN-13
 - 이전 감상 이력을 참고하여 취향에 맞게 추천`;
 

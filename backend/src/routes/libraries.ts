@@ -14,7 +14,7 @@ interface LibraryResult {
   id: string;
   name: string;
   distance: number;
-  loanStatus: "available" | "loaned" | "loaned_return_soon";
+  loanStatus: "available" | "loaned";
   returnDate: string | null;
   readingRoomSeats: number;
   closingTime: string | null;
@@ -65,34 +65,34 @@ async function buildFallbackResponse(lat: number, lng: number) {
   const mockLibs = [
     {
       id: "lib-001",
-      name: "중앙도서관",
+      name: "수원중앙도서관",
       distance: 550,
       loanStatus: "available" as const,
       returnDate: null,
       readingRoomSeats: 34,
-      closingTime: "22:00",
+      closingTime: "21:00",
       latitude: lat + 0.004,
       longitude: lng + 0.003,
     },
     {
       id: "lib-002",
-      name: "시립도서관",
+      name: "영통도서관",
       distance: 1200,
       loanStatus: "loaned" as const,
-      returnDate: "4/10",
-      readingRoomSeats: 12,
-      closingTime: "21:00",
+      returnDate: null,
+      readingRoomSeats: 18,
+      closingTime: "22:00",
       latitude: lat - 0.005,
       longitude: lng + 0.008,
     },
     {
       id: "lib-003",
-      name: "구립도서관",
+      name: "망포도서관",
       distance: 2300,
-      loanStatus: "loaned_return_soon" as const,
-      returnDate: "4/8",
-      readingRoomSeats: 41,
-      closingTime: null,
+      loanStatus: "available" as const,
+      returnDate: null,
+      readingRoomSeats: 42,
+      closingTime: "20:00",
       latitude: lat + 0.012,
       longitude: lng - 0.006,
     },
@@ -131,7 +131,7 @@ router.post("/libraries", async (req: Request, res: Response) => {
 
         const [availability, seats] = await Promise.all([
           fetchBookAvailability(isbn, libCode),
-          fetchReadingRoomSeats(libCode),
+          fetchReadingRoomSeats(lib.libName || ""),
         ]);
 
         const distance = haversine(latitude, longitude, libLat, libLng);
